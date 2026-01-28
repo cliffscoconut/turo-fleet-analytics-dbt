@@ -1,0 +1,16 @@
+cat <<EOF > .gitignore
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+env/
+
+# OS
+.DS_Store
+EOF

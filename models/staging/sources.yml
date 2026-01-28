@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: raw
+    database: TURO_ANALYTICS
+    schema: RAW
+    tables:
+      - name: RAW_TRIP_EARNINGS_20251116
