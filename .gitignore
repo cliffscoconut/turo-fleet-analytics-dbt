@@ -14,3 +14,10 @@ env/
 # OS
 .DS_Store
 EOF
+
+
+echo "" >> .gitignore
+echo "# Secrets" >> .gitignore
+echo ".env" >> .gitignore
+echo ".env.*" >> .gitignore
+echo "**/profiles.yml" >> .gitignore

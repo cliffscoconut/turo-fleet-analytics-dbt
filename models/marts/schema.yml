@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: mart_vehicle_fleet_breakdown
+    description: >
+      Vehicle-level summary of earnings, LR share, owner share, and basic labor efficiency metrics.
+      Grain: one row per vehicle_id. Filtered to completed trips only.
+    columns:
+      - name: vehicle_id
+        description: Unique vehicle identifier.
+        tests:
+          - not_null
+          - unique
+
+      - name: vehicle_name
+        description: Vehicle name at time of trip data.
+
+      - name: total_bookings
+        description: Count of distinct reservation_id for the vehicle.
+
+      - name: total_earnings
+        description: Sum of total_earnings across completed trips.
+
+      - name: lr_share
+        description: LR share calculated from item-level split ratios (reverse engineered from prior Python ETL logic).
+
+      - name: owner_share
+        description: Owner share calculated from item-level split ratios (reverse engineered from prior Python ETL logic).
+
+      - name: total_labor_hours
+        description: Estimated labor hours as total_bookings * 2.
+
+      - name: labor_cost
+        description: Estimated labor cost as total_labor_hours * 15.
+
+      - name: lr_share_per_labor_hour
+        description: lr_share divided by total_labor_hours (efficiency metric).
+
+      - name: labor_per_lr_share
+        description: labor_cost divided by lr_share (cost burden metric).
